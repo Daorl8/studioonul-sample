@@ -155,11 +155,12 @@ section[id]{ scroll-margin-top:112px; }
 .shoot .won{ font-family:var(--serif); font-weight:500; font-size:1.5rem; line-height:1.1; font-variant-numeric:lining-nums tabular-nums; }
 .shoot .won small{ font-family:var(--sans); font-size:.8rem; font-weight:500; margin-left:2px; color:var(--ink-soft); }
 .shoot .sub{ font-size:.86rem; color:var(--ink-soft); }
-.combo{ margin-top:clamp(20px,3vw,32px); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px; padding:16px 18px; background:var(--sky-2); border-radius:var(--r); }
+.band{ background:var(--sky-2); padding:clamp(56px,8vw,96px) 0 clamp(60px,9vw,110px); }
+.combo{ display:flex; flex-direction:column; justify-content:center; gap:6px; padding:18px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
 .combo b{ font-weight:600; }
 .combo .won{ font-family:var(--serif); font-weight:500; font-size:1.4rem; font-variant-numeric:lining-nums tabular-nums; }
 .combo .won small{ font-family:var(--sans); font-size:.8rem; font-weight:500; margin-left:2px; }
-.hm{ margin-top:12px; font-size:.9rem; color:var(--ink-soft); }
+.hm{ margin-top:18px; font-size:.9rem; color:var(--ink-soft); }
 
 /* 갤러리 */
 .grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.2vw,16px); }
@@ -228,10 +229,10 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
 .foot a{ text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
 
 /* 하단 바 */
-.quick{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:1.4fr 1fr 1fr; background:var(--ink); padding-bottom:env(safe-area-inset-bottom); }
-.quick a{ color:#fff; text-align:center; padding:16px 6px; font-size:.92rem; font-weight:600; border-left:1px solid #2C3A4B; }
-.quick a:first-child{ border-left:0; background:#22324A; }
-.quick :focus-visible{ outline-color:var(--sky); outline-offset:-4px; }
+.quick{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:1.4fr 1fr 1fr; background:var(--sky); border-top:1px solid #B7CDE3; padding-bottom:env(safe-area-inset-bottom); }
+.quick a{ color:var(--ink); text-align:center; padding:16px 6px; font-size:.92rem; font-weight:600; border-left:1px solid #B7CDE3; }
+.quick a:first-child{ border-left:0; background:#BCD4EA; }
+.quick :focus-visible{ outline-color:var(--ink); outline-offset:-4px; }
 
 /* 리빌 */
 .js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .9s ease, transform .9s ease; }
@@ -249,6 +250,7 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
   .snav{ display:none; }
   .hero-grid{ grid-template-columns:1.15fr .85fr; gap:clamp(40px,6vw,90px); }
   .shoots{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .combo{ grid-column:1 / -1; flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:baseline; }
   .grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .guide-wrap{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(40px,6vw,90px); align-items:start; }
   .guide-wrap .sec-title{ position:sticky; top:96px; }
@@ -288,7 +290,7 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
       <a href="#artists"><span class="it">Artists</span>작가</a>
       <a href="#guide"><span class="it">Guide</span>예약 안내</a>
       <a href="#visit"><span class="it">Visit</span>오시는 길</a>
-      <a class="btn dark" href="https://pf.kakao.com/_yExeIX" target="_blank" rel="noopener">카톡 예약</a>
+      <a class="btn sky" href="https://pf.kakao.com/_yExeIX" target="_blank" rel="noopener">카톡 예약</a>
     </nav>
   </div>
   <nav class="snav" aria-label="섹션 바로가기">
@@ -330,7 +332,7 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
     </div>
   </section>
 
-  <section class="sec" id="shoot" aria-labelledby="shoot-h" style="padding-top:0">
+  <section class="sec band" id="shoot" aria-labelledby="shoot-h">
     <div class="wrap">
       <div class="kick"><span>01 / Shoot</span><span class="ko">촬영 · 가격</span></div>
       <div class="sec-title reveal">
@@ -343,8 +345,8 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
         <figure class="shoot reveal"><div class="ph"><img loading="lazy" src="on-g02.webp" alt="검은 니트 차림으로 턱을 괸 프로필 사진" width="800" height="1000" /></div><figcaption><h3>프로필<span class="it">Profile</span></h3><p class="won">90,000<small>원</small></p><p class="sub">의상 1벌 촬영</p></figcaption></figure>
         <figure class="shoot reveal"><div class="ph"><img loading="lazy" src="on-g03.webp" alt="셔츠와 원피스 차림의 두 사람 사진" width="800" height="1000" /></div><figcaption><h3>2인 이상 촬영<span class="it">Together</span></h3><p class="won">200,000<small>원</small></p><p class="sub">2~4인 기준</p></figcaption></figure>
         <figure class="shoot reveal"><div class="ph"><img loading="lazy" src="on-body.webp" alt="링 운동 중인 남성의 상반신 바디 프로필 사진" width="800" height="1000" /></div><figcaption><h3>바디 프로필<span class="it">Body</span></h3><p class="won">300,000<small>원</small></p></figcaption></figure>
+        <div class="combo reveal"><b>증명사진+여권사진</b><p class="won">80,000<small>원</small></p></div>
       </div>
-      <div class="combo reveal"><b>증명사진+여권사진</b><p class="won">80,000<small>원</small></p></div>
       <p class="hm">헤어 · 메이크업(여자 · 남자)은 상담필수, 가격은 <span class="nw">변동이에요.</span></p>
     </div>
   </section>
@@ -487,7 +489,7 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
         <details>
           <summary><span class="n">03</span><span class="t">찾아오는 길<small>세정아울렛 3층 304-2호</small></span><span class="pm" aria-hidden="true"></span></summary>
           <div class="panel"><div class="panel-in">
-            <p>스튜디오 오늘 위치는 세정아울렛 3층(304-2호)입니다!</p>
+            <p>스튜디오 오늘 위치는 세정아울렛 <span class="nw">3층(304-2호)입니다!</span></p>
             <ul>
               <li>올라오실 때 엘레베이터를 타고 올라오셔야 찾기 편하세요.</li>
               <li>3층 야외쪽에 계신다면, 패션테마파크가 적혀진 건물 내로 들어오시면 됩니다. 또바기 수선집 바로 <span class="nw">옆에 있어요!</span></li>
@@ -511,7 +513,7 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
         <div class="reveal">
           <div class="sec-title" style="margin-bottom:28px"><h2 id="visit-h">Find <span class="it">us.</span></h2></div>
           <dl class="info">
-            <div class="row"><dt>Address</dt><dd>광주 서구 상무대로 773 세정아울렛 <span class="nw">3층 304-2호</span></dd></div>
+            <div class="row"><dt>Address</dt><dd>광주 서구 상무대로 773 세정아울렛 <span class="nw">3층 304-2호</span><small>또바기 수선집 바로 옆에 있어요!</small></dd></div>
             <div class="row"><dt>Subway</dt><dd>상무역 4번 출구에서 23m</dd></div>
             <div class="row"><dt>Hours</dt><dd>매일 10:00 – 20:00<small>예약 상담 오전 10시 ~ 오후 6시</small></dd></div>
             <div class="row"><dt>Parking</dt><dd>세정아울렛 지하주차장<small>최대 4시간까지 지원</small></dd></div>
