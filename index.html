@@ -32,7 +32,7 @@
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "10:00", "closes": "20:00" }
   ],
-  "sameAs": ["https://www.instagram.com/studio_onul/", "https://www.instagram.com/yuna_onul/", "https://pf.kakao.com/_yExeIX"]
+  "sameAs": ["https://www.instagram.com/studio_onul/", "https://pf.kakao.com/_yExeIX"]
 }
 </script>
 <link rel="preload" as="font" type="font/woff2" href="on-cormorant-v01.woff2" crossorigin />
@@ -97,7 +97,8 @@ section[id]{ scroll-margin-top:112px; }
 .logo{ font-family:var(--serif); font-weight:500; font-size:1.55rem; letter-spacing:-.01em; line-height:1; }
 .logo .it{ font-size:1.55rem; }
 .logo small{ font-family:var(--sans); font-size:.72rem; font-weight:500; color:var(--ink-soft); margin-left:8px; letter-spacing:0; }
-.nav{ display:flex; align-items:center; gap:clamp(16px,2.4vw,30px); font-size:.9rem; }
+.nav{ display:flex; align-items:center; gap:clamp(14px,1.8vw,30px); font-size:.9rem; }
+.nav a, .logo small{ white-space:nowrap; }
 .nav a:not(.btn){ color:var(--ink-soft); }
 .nav a:not(.btn) .it{ font-size:1.1rem; color:var(--ink); margin-right:4px; }
 .nav .btn{ min-height:40px; padding:.5em 1em; font-size:.86rem; }
@@ -168,7 +169,8 @@ section[id]{ scroll-margin-top:112px; }
 .shot img{ width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform .7s ease; }
 .shot.hide{ display:none; }
 @media (hover:hover){ .shot:hover img{ transform:scale(1.035); } }
-.more{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:30px; }
+.more{ display:none; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:30px; }
+.js .more{ display:flex; }
 a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoration-thickness:2px; text-underline-offset:3px; }
 
 /* 라이트박스 */
@@ -259,7 +261,7 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
   .foot .wrap{ grid-template-columns:auto 1fr; gap:60px; align-items:start; }
   .quick{ display:none; }
 }
-@media (max-width:899px){ .nav a:not(.btn){ display:none; } }
+@media (max-width:899.98px){ .nav a:not(.btn){ display:none; } }
 @media (max-width:520px){
   .hero .btns .btn{ flex:1 1 calc(50% - 5px); padding-left:.8em; padding-right:.8em; }
   .hero .btns .btn:first-child{ flex-basis:100%; }
@@ -427,7 +429,6 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
         <figure class="shot"><img loading="lazy" src="on-g74.webp" alt="스튜디오 오늘 촬영 사진" width="800" height="1000" /></figure>
         <figure class="shot"><img loading="lazy" src="on-g75.webp" alt="스튜디오 오늘 촬영 사진" width="800" height="1000" /></figure>
         <figure class="shot"><img loading="lazy" src="on-g76.webp" alt="스튜디오 오늘 촬영 사진" width="800" height="1000" /></figure>
-        <figure class="shot"><img loading="lazy" src="on-g57.webp" alt="스튜디오 오늘 촬영 사진" width="800" height="1000" /></figure>
       </div>
       <div class="more">
         <button class="btn line" type="button" id="moreBtn">사진 더 보기</button>
@@ -593,6 +594,11 @@ a.u{ text-decoration:underline; text-decoration-color:var(--sky); text-decoratio
     s.setAttribute('tabindex','0'); s.setAttribute('role','button'); s.setAttribute('aria-label','사진 크게 보기');
     s.addEventListener('click', function(){ var vis=shots.filter(function(x){ return !x.classList.contains('hide'); }); open(vis.indexOf(s)); });
     s.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); s.click(); } });
+  });
+  lb.addEventListener('keydown', function(e){
+    if(e.key!=='Tab') return;
+    var f=[].slice.call(lb.querySelectorAll('button')); var i=f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();
   });
   lb.querySelector('.x').addEventListener('click', close);
   lb.querySelector('.prev').addEventListener('click', function(){ go(-1); });
